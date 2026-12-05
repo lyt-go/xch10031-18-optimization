@@ -52,6 +52,14 @@ class Store:
         ).fetchone()
         return json.loads(row[0]) if row else []
 
+    @staticmethod
+    def write(db, module, records):
+        """在调用方已持有的连接/事务内写回模块记录，供跨表原子事务复用。"""
+        db.execute(
+            "UPDATE modules SET records=? WHERE name=?",
+            (json.dumps(records, ensure_ascii=False), module),
+        )
+
     def module_names(self):
         return sorted(SEED_ROWS)
 

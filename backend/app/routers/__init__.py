@@ -1,6 +1,7 @@
 """业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
 from __future__ import annotations
 
-from app.routers import resource, dashboard
+from app.routers import dashboard, resource, settlement
 
-ROUTERS = [dashboard, resource]
+# settlement 含 /api/settlement 固定路径，必须排在 resource 的 /api/{module} 之前。
+ROUTERS = [dashboard, settlement, resource]
